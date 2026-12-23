@@ -1,3 +1,4 @@
+import httpx
 from fastapi.testclient import TestClient
 
 from app.api import chat as chat_module
@@ -36,7 +37,7 @@ def test_chat_reports_provider_timeout(monkeypatch) -> None:
     from openai import APITimeoutError
 
     async def fake_generate_reply(messages):
-        raise APITimeoutError(request=None)
+        raise APITimeoutError(request=httpx.Request("POST", "https://api.example.test"))
 
     monkeypatch.setattr(chat_module, "generate_reply", fake_generate_reply)
     response = client.post("/api/chat", json={
