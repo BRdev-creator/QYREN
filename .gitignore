@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node and frontend build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
