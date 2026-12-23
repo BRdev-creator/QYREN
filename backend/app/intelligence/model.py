@@ -12,7 +12,12 @@ def get_client() -> AsyncOpenAI:
     if not settings.nvidia_api_key:
         raise RuntimeError("NVIDIA_API_KEY is not configured. Add it to backend/.env.")
     if _client is None:
-        _client = AsyncOpenAI(base_url=settings.nvidia_base_url, api_key=settings.nvidia_api_key)
+        _client = AsyncOpenAI(
+            base_url=settings.nvidia_base_url,
+            api_key=settings.nvidia_api_key,
+            timeout=30.0,
+            max_retries=1,
+        )
     return _client
 
 
